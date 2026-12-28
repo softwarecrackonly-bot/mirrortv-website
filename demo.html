@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MirrorTV Demo — Try the app in your browser</title>
+  <meta name="description" content="Try a local browser demo of MirrorTV. Change the settings, use the remote, and simulate an AirPlay connection. Nothing is sent to a phone, TV, or server.">
+  <meta name="theme-color" content="#060f2e">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <a class="skip-link" href="#demo-main">Skip to demo</a>
+
+  <header class="site-header scrolled" id="top">
+    <div class="container nav">
+      <a class="brand" href="index.html" aria-label="MirrorTV home">
+        <img src="assets/logo.png" width="40" height="40" alt="">
+        <span>MirrorTV</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-links" id="primary-nav" aria-label="Primary">
+        <a href="index.html#features">Features</a>
+        <a href="index.html#screenshots">Screenshots</a>
+        <a href="index.html#install">Install</a>
+        <a href="demo.html" aria-current="page">Demo</a>
+        <a href="index.html#credits">Open source</a>
+        <a class="btn btn-primary btn-small" href="https://github.com/softwarecrackonly-bot/mirrortv/releases/latest" target="_blank" rel="noopener noreferrer">Download APK</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="demo-main">
+    <section class="demo-hero" aria-labelledby="demo-title">
+      <div class="container">
+        <div class="demo-heading">
+          <p class="eyebrow"><span class="dot"></span> Interactive demo</p>
+          <h1 id="demo-title">Take MirrorTV for a spin.</h1>
+          <p class="lead">This is a simulated MirrorTV receiver. Change settings, use the remote, and try a fake AirPlay connection. Nothing is sent to your phone, TV, or any server.</p>
+          <p class="demo-hint">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>
+            <span>Use your mouse or touch. Or use the arrow keys and <kbd>Enter</kbd>. <kbd>Esc</kbd> goes back.</span>
+          </p>
+          <div class="demo-heading-actions">
+            <button class="btn btn-primary" id="btn-start-tour" type="button" aria-haspopup="dialog">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/></svg>
+              <span>Take the tour</span>
+            </button>
+            <span class="demo-tour-meta">5 short steps</span>
+          </div>
+        </div>
+
+        <div class="demo-layout">
+          <!-- TV simulator -->
+          <div class="demo-stage">
+            <div class="demo-tv">
+              <div class="demo-bezel-top">
+                <span class="tv-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span>MirrorTV · Browser Demo</span>
+                <span class="demo-pill">Simulated</span>
+              </div>
+
+              <div class="demo-screen" id="demo-app" data-theme="dark">
+                <!-- Sidebar -->
+                <aside class="demo-sidebar" aria-label="Demo app navigation">
+                  <div class="demo-brand">
+                    <img src="assets/logo.png" width="30" height="30" alt="">
+                    <span>
+                      <strong>MirrorTV</strong>
+                      <small>v3.0.0 demo</small>
+                    </span>
+                  </div>
+
+                  <nav class="demo-tabs" aria-label="App sections">
+                    <button type="button" class="demo-tab is-active" data-tab="overview" aria-current="page">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 11a5 5 0 0 1 5-5"/><path d="M7 8a2 2 0 0 1 2-2"/></svg>
+                      <span>Overview</span>
+                    </button>
+                    <button type="button" class="demo-tab" data-tab="logs">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>
+                      <span>Logs</span>
+                      <em class="tab-badge" id="log-count" hidden>0</em>
+                    </button>
+                    <button type="button" class="demo-tab" data-tab="settings">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 8.9 19.3a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.54 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.7 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.54a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.7a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.46 9c.14.61.66 1.03 1.28 1.03H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>
+                      <span>Settings</span>
+                    </button>
+                  </nav>
+
+                  <div class="demo-side-status" id="side-status-wrap">
+                    <span class="mini-ping" aria-hidden="true"></span>
+                    <span id="side-status">Server running</span>
+                  </div>
+                </aside>
+
+                <!-- Main app area -->
+                <div class="demo-main">
+                  <!-- Overview view -->
+                  <section class="demo-view is-active" data-view="overview" aria-label="Overview">
+                    <div class="view-head">
+                      <div>
+                        <h2>Overview</h2>
+                        <p>Receiver status at a glance</p>
+                      </div>
+                      <span class="view-badge is-ready" id="mode-badge">Ready</span>
+                    </div>
+
+                    <div class="overview-card" id="overview-card">
+                      <span class="overview-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M6 11a6 6 0 0 1 6-6"/><path d="M6 8a3 3 0 0 1 3-3"/></svg>
+                      </span>
+                      <div class="overview-copy">
+                        <span class="overview-kicker" id="overview-kicker">Ready</span>
+                        <h3 id="overview-title">Ready for AirPlay</h3>
+                        <p id="overview-help">Open Control Center → Screen Mirroring on your iPhone, or the AirPlay button in a video app. Choose MirrorTV.</p>
+                        <p class="overview-sub" id="overview-sub">Connect both devices to the same Wi-Fi or local network.</p>
+                        <div class="status-chips">
+                          <span class="demo-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span id="chip-display">1080p · 60Hz</span></span>
+                          <span class="demo-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><span id="chip-codec">HEVC / H.264 HW</span></span>
+                          <span class="demo-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/></svg><span id="chip-network">Ethernet · 192.168.1.42</span></span>
+                          <span class="demo-chip chip-pin" id="chip-pin" hidden>PIN On</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="stage-preview" id="stage-preview" hidden>
+                      <div class="preview-body" id="preview-body"></div>
+                    </div>
+
+                    <div class="overview-actions">
+                      <button class="app-btn app-btn-primary" id="btn-server" type="button">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9"/><path d="M6.4 6.4a8 8 0 1 0 11.2 0"/></svg>
+                        <span id="btn-server-label">Stop</span>
+                      </button>
+                      <button class="app-btn" id="btn-refresh" type="button">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.9 3"/><path d="M20 20v-4h-4"/></svg>
+                        <span id="btn-refresh-label">Refresh Discovery</span>
+                      </button>
+                      <button class="app-btn" id="btn-sharp" type="button">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>
+                        <span id="btn-sharp-label">Sharp: Crisp</span>
+                      </button>
+                      <button class="app-btn" id="btn-stats" type="button" aria-pressed="false">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+                        <span>Stats</span>
+                      </button>
+                    </div>
+
+                    <div class="stats-hud" id="stats-hud" hidden aria-hidden="true">
+                      <div><b>VIDEO</b> <span id="hud-video">H.264 · 1080p · 60 FPS</span></div>
+                      <div>Bitrate: <span id="hud-bitrate">18.4 Mbps</span> · Drops: 0</div>
+                      <div><b>AUDIO</b> AAC-ELD · Vol: 70%</div>
+                      <div>Buffer: <span id="hud-buffer">120 ms</span> · Clients: <span id="hud-clients">0</span></div>
+                    </div>
+                  </section>
+
+                  <!-- Logs view -->
+                  <section class="demo-view" data-view="logs" aria-label="Logs" hidden>
+                    <div class="view-head">
+                      <div>
+                        <h2>Logs</h2>
+                        <p>Receiver activity and diagnostics</p>
+                      </div>
+                      <div class="head-actions">
+                        <button class="app-btn app-btn-small" id="btn-export-logs" type="button">Export</button>
+                        <button class="app-btn app-btn-small" id="btn-clear-logs" type="button">Clear</button>
+                      </div>
+                    </div>
+                    <ul class="log-list" id="log-list" aria-live="polite"></ul>
+                    <p class="log-empty" id="log-empty">No activity yet. Receiver events will appear here.</p>
+                  </section>
+
+                  <!-- Settings view -->
+                  <section class="demo-view" data-view="settings" aria-label="Settings" hidden>
+                    <div class="view-head">
+                      <div>
+                        <h2>Settings</h2>
+                        <p>Connection, playback and appearance</p>
+                      </div>
+                    </div>
+                    <div class="settings-scroll" id="settings-scroll">
+                      <div class="display-banner">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                        <div>
+                          <span>Connected Display</span>
+                          <strong id="display-summary">1920×1080 · 60Hz · HDR</strong>
+                          <small id="display-codec">H.264 / HEVC hardware decoding</small>
+                        </div>
+                      </div>
+                      <div id="settings-groups"></div>
+                    </div>
+                  </section>
+
+                  <!-- Toast -->
+                  <div class="demo-toast" id="demo-toast" role="status" aria-live="polite"></div>
+
+                  <!-- PIN modal -->
+                  <div class="demo-modal" id="pin-modal" role="dialog" aria-modal="true" aria-labelledby="pin-title" hidden>
+                    <div class="demo-modal-card">
+                      <span class="pin-kicker">AirPlay PIN</span>
+                      <h3 id="pin-title">Enter this PIN on your iPhone</h3>
+                      <div class="pin-code" id="pin-code" aria-label="PIN code">4821</div>
+                      <p>Require PIN is on in Connection settings.</p>
+                      <div class="modal-actions">
+                        <button class="app-btn" id="pin-cancel" type="button">Cancel</button>
+                        <button class="app-btn app-btn-primary" id="pin-ok" type="button">OK, connect</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="demo-stage-note">The screen above is a browser simulation, not the real Android app. <a href="index.html#screenshots">See real screenshots</a>.</p>
+          </div>
+
+          <!-- Side controls -->
+          <aside class="demo-panel" aria-label="Demo controls">
+            <section class="side-card" id="try-card">
+              <h2>Try a connection</h2>
+              <p>Simulate a sender to see the overview react.</p>
+              <div class="try-grid" role="group" aria-label="Simulated AirPlay connection">
+                <button class="try-btn is-active" type="button" data-connection="idle" aria-pressed="true">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9"/><path d="M6.4 6.4a8 8 0 1 0 11.2 0"/></svg>
+                  <span>Idle</span>
+                </button>
+                <button class="try-btn" type="button" data-connection="mirror" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4"/></svg>
+                  <span>Mirroring</span>
+                </button>
+                <button class="try-btn" type="button" data-connection="music" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                  <span>Music</span>
+                </button>
+                <button class="try-btn" type="button" data-connection="photo" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                  <span>Photo</span>
+                </button>
+              </div>
+              <p class="side-note" id="try-note">These buttons fake an AirPlay sender. Nothing connects to a real device.</p>
+            </section>
+
+            <section class="side-card" id="remote-card">
+              <h2>Remote</h2>
+              <p class="remote-help">Move focus, then press OK.</p>
+              <div class="remote" role="group" aria-label="Demo TV remote">
+                <div class="remote-pad">
+                  <button type="button" class="remote-btn remote-up" data-dpad="up" aria-label="Move focus up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+                  <button type="button" class="remote-btn remote-left" data-dpad="left" aria-label="Move focus left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+                  <button type="button" class="remote-btn remote-ok" data-remote="ok" aria-label="OK, select the focused item">OK</button>
+                  <button type="button" class="remote-btn remote-right" data-dpad="right" aria-label="Move focus right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+                  <button type="button" class="remote-btn remote-down" data-dpad="down" aria-label="Move focus down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+                </div>
+                <button type="button" class="remote-btn remote-back" data-remote="back" aria-label="Go back">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>
+                  <span>Back</span>
+                </button>
+              </div>
+            </section>
+
+            <section class="side-card side-card-muted">
+              <button class="btn btn-ghost btn-small" id="btn-reset-demo" type="button">Reset demo</button>
+              <p class="side-note">Settings stay in this browser only. Reset restores the defaults.</p>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="MirrorTV home">
+            <img src="assets/logo.png" width="36" height="36" alt="">
+            <span>MirrorTV</span>
+          </a>
+          <p>Free, open-source AirPlay receiver for Android TV and Google TV.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="index.html">Home</a>
+          <a href="https://github.com/softwarecrackonly-bot/mirrortv" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/softwarecrackonly-bot/mirrortv/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+          <a href="https://github.com/softwarecrackonly-bot/mirrortv/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener noreferrer">Code of Conduct</a>
+          <a href="https://github.com/softwarecrackonly-bot/mirrortv/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">License</a>
+        </nav>
+      </div>
+      <p class="disclaimer">This demo runs only in your browser and simulates the app for preview. It does not connect to a phone or TV, and it does not send data anywhere. MirrorTV is not affiliated with Apple Inc. Licensed under GPLv3.</p>
+    </div>
+  </footer>
+
+  <!-- Guided tour -->
+  <div class="tour" id="tour" hidden aria-hidden="true">
+    <div class="tour-blocker" aria-hidden="true"></div>
+    <div class="tour-spot" id="tour-spot" aria-hidden="true"></div>
+    <div class="tour-card" id="tour-card" role="dialog" aria-modal="true" aria-labelledby="tour-title" aria-describedby="tour-text">
+      <div class="tour-top">
+        <span class="tour-step" id="tour-step">Step 1 of 5</span>
+        <button class="tour-skip" id="tour-skip" type="button">Skip tour</button>
+      </div>
+      <h2 id="tour-title">Welcome</h2>
+      <p id="tour-text"></p>
+      <div class="tour-footer">
+        <div class="tour-dots" id="tour-dots" aria-hidden="true"></div>
+        <div class="tour-btns">
+          <button class="btn btn-ghost btn-small" id="tour-back" type="button">Back</button>
+          <button class="btn btn-primary btn-small" id="tour-next" type="button">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="demo.js"></script>
+  <script src="tour.js"></script>
+</body>
+</html>
