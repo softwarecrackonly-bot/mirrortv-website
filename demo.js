@@ -15,6 +15,7 @@
   ];
   var SHARP_LABELS = { off: 'Off', low: 'Crisp', high: 'Ultra' };
   var SHARP_ORDER = ['off', 'low', 'high'];
+  var CONNECTION_MODES = ['idle', 'mirror', 'music', 'photo'];
   var RES_SHORT = {
     auto: '1080p',
     '1280x720': '720p',
@@ -173,19 +174,53 @@
     return state;
   }
 
+  function validStoredValue(field, value) {
+    if (field.type === 'switch') return typeof value === 'boolean' ? value : undefined;
+    if (field.type === 'chips') {
+      for (var i = 0; i < field.options.length; i += 1) {
+        if (String(field.options[i].value) === String(value)) {
+          return field.key === 'maxFps' || field.key === 'seekStep' ? Number(value) : field.options[i].value;
+        }
+      }
+      return undefined;
+    }
+    if (field.type === 'range' || field.type === 'number') {
+      if (typeof value !== 'number' || !isFinite(value)) return undefined;
+      var num = Math.round(value);
+      if (num < field.min || num > field.max) return undefined;
+      return num;
+    }
+    if (field.type === 'text') {
+      if (typeof value !== 'string') return undefined;
+      var text = value.trim();
+      if (!text) return undefined;
+      if (field.maxlength && text.length > field.maxlength) text = text.slice(0, field.maxlength);
+      return text;
+    }
+    return undefined;
+  }
+
   function loadState() {
     var base = freshState();
     try {
       var raw = window.localStorage.getItem(STORAGE_KEY);
       if (!raw) return base;
       var data = JSON.parse(raw);
-      if (!data || typeof data !== 'object') return base;
-      Object.keys(DEFAULTS).forEach(function (key) {
-        if (Object.prototype.hasOwnProperty.call(data, key)) base[key] = data[key];
+      if (!data || typeof data !== 'object' || Array.isArray(data)) return base;
+      Object.keys(FIELD_MAP).forEach(function (key) {
+        if (!Object.prototype.hasOwnProperty.call(data, key)) return;
+        var value = validStoredValue(FIELD_MAP[key], data[key]);
+        if (value !== undefined) base[key] = value;
       });
+      if (typeof data.serverRunning === 'boolean') base.serverRunning = data.serverRunning;
+      if (CONNECTION_MODES.indexOf(data.connection) !== -1) base.connection = data.connection;
+      if (!base.serverRunning) base.connection = 'idle';
+      if (base.deviceType === 'speaker' && (base.connection === 'mirror' || base.connection === 'photo')) base.connection = 'idle';
       if (Array.isArray(data.logs)) {
         base.logs = data.logs.filter(function (entry) {
-          return entry && typeof entry.m === 'string' && typeof entry.t === 'number';
+          return entry && typeof entry.m === 'string' && entry.m.trim() !== '' && typeof entry.t === 'number' && isFinite(entry.t);
+        }).map(function (entry) {
+          return { t: entry.t, m: entry.m.slice(0, 240) };
         }).slice(-60);
       }
     } catch (err) {
@@ -425,6 +460,19 @@
     return '';
   }
 
+  function connectionBlock(mode) {
+    if (!state.serverRunning) {
+      return { title: 'Start the server in Overview first', toast: 'Start the server first', log: 'Connection ignored: server is stopped' };
+    }
+    if (state.deviceType === 'speaker' && (mode === 'mirror' || mode === 'photo')) {
+      return { title: 'Speaker mode is audio-only', toast: 'Speaker mode is audio-only', log: 'Connection rejected: Speaker mode is audio-only' };
+    }
+    if (state.connection !== 'idle' && mode !== 'idle' && mode !== state.connection && !state.allowNewConn) {
+      return { title: 'Allow new connections is off', toast: 'New connections are turned off', log: 'New connection rejected: Allow new connections is off' };
+    }
+    return null;
+  }
+
   function renderOverview() {
     var running = !!state.serverRunning;
     var conn = running ? state.connection : 'idle';
@@ -512,26 +560,17 @@
     els.tryButtons.forEach(function (btn) {
       var mode = btn.dataset.connection;
       var isActive = running && conn === mode;
-      var disabled = !running;
-      var reason = '';
-      if (disabled) reason = 'Start the server in Overview first';
-      else if (speaker && (mode === 'mirror' || mode === 'photo')) {
-        disabled = true;
-        reason = 'Speaker mode is audio-only';
-      } else if (conn !== 'idle' && mode !== 'idle' && mode !== conn && !state.allowNewConn) {
-        disabled = true;
-        reason = 'Allow new connections is off';
-      }
+      var block = connectionBlock(mode);
       btn.classList.toggle('is-active', isActive);
       btn.setAttribute('aria-pressed', String(isActive));
-      btn.disabled = disabled;
-      btn.title = reason;
+      btn.disabled = !!block;
+      btn.title = block ? block.title : '';
     });
 
     var note;
     if (!running) note = 'The server is stopped. Start it in Overview first.';
     else if (speaker) note = 'Speaker mode accepts music only.';
-    else if (conn !== 'idle') note = 'Connected. Choose Idle to disconnect, or try another mode.';
+    else if (conn !== 'idle') note = state.allowNewConn ? 'Connected. Choose Idle to disconnect, or try another mode.' : 'Connected. Choose Idle to disconnect first. New connections are off.';
     else note = 'These buttons fake an AirPlay sender. Nothing connects to a real device.';
     els.tryNote.textContent = note;
   }
@@ -597,10 +636,9 @@
   function closePinModal(refocus) {
     els.pinModal.hidden = true;
     pendingConnection = null;
-    if (refocus) {
-      var target = lastPinTrigger && document.contains(lastPinTrigger) ? lastPinTrigger : els.tabs[0];
-      if (target) target.focus();
-    }
+    var target = lastPinTrigger && document.contains(lastPinTrigger) ? lastPinTrigger : els.tabs[0];
+    lastPinTrigger = null;
+    if (refocus && target) target.focus();
   }
 
   function confirmPin() {
@@ -641,26 +679,16 @@
   }
 
   function attemptConnection(mode, trigger) {
+    if (!els.pinModal.hidden) return;
     if (mode === 'idle') {
       startConnection('idle');
       return;
     }
-    if (!state.serverRunning) {
-      toast('Start the server first');
-      addLog('Connection ignored: server is stopped');
-      applyState();
-      return;
-    }
-    if (state.deviceType === 'speaker' && (mode === 'mirror' || mode === 'photo')) {
-      toast('Speaker mode is audio-only');
-      addLog('Connection rejected: Speaker mode is audio-only');
-      applyState();
-      return;
-    }
     if (state.connection === mode) return;
-    if (state.connection !== 'idle' && !state.allowNewConn) {
-      toast('New connections are turned off');
-      addLog('New connection rejected: Allow new connections is off');
+    var block = connectionBlock(mode);
+    if (block) {
+      toast(block.toast);
+      addLog(block.log);
       applyState();
       return;
     }
@@ -689,6 +717,10 @@
   }
 
   function refreshDiscovery() {
+    if (!state.serverRunning) {
+      toast('Start the server first');
+      return;
+    }
     addLog('mDNS discovery refreshed');
     applyState();
     toast('Discovery refreshed');

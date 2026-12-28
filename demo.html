@@ -73,7 +73,7 @@
                     <img src="assets/logo.png" width="30" height="30" alt="">
                     <span>
                       <strong>MirrorTV</strong>
-                      <small>v3.0.0 demo</small>
+                      <small>v3.0.1 demo</small>
                     </span>
                   </div>
 
@@ -152,7 +152,7 @@
                       </button>
                     </div>
 
-                    <div class="stats-hud" id="stats-hud" hidden aria-hidden="true">
+                    <div class="stats-hud" id="stats-hud" hidden>
                       <div><b>VIDEO</b> <span id="hud-video">H.264 · 1080p · 60 FPS</span></div>
                       <div>Bitrate: <span id="hud-bitrate">18.4 Mbps</span> · Drops: 0</div>
                       <div><b>AUDIO</b> AAC-ELD · Vol: 70%</div>
@@ -306,6 +306,7 @@
       </div>
       <h2 id="tour-title">Welcome</h2>
       <p id="tour-text"></p>
+      <div class="tour-live" id="tour-live" role="status" aria-live="polite" aria-atomic="true"></div>
       <div class="tour-footer">
         <div class="tour-dots" id="tour-dots" aria-hidden="true"></div>
         <div class="tour-btns">

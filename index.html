@@ -8,7 +8,8 @@
   <meta name="theme-color" content="#060f2e">
   <meta property="og:title" content="MirrorTV — Free AirPlay receiver for Android TV &amp; Google TV">
   <meta property="og:description" content="Screen mirroring, music, video, photos, and speaker mode on your TV. Free, open source, and GPLv3.">
-  <meta property="og:image" content="assets/social-preview.png">
+  <meta property="og:image" content="https://softwarecrackonly-bot.github.io/mirrortv/assets/social-preview.png">
+  <meta property="og:url" content="https://softwarecrackonly-bot.github.io/mirrortv/">
   <link rel="icon" type="image/png" href="assets/logo.png">
   <link rel="apple-touch-icon" href="assets/logo.png">
   <link rel="stylesheet" href="styles.css">
@@ -52,9 +53,9 @@
           <p class="lead">Mirror your iPhone, iPad, or Mac screen. Play music, cast video, send photos, and use your TV as an AirPlay speaker — all from one free app for Android TV and Google TV.</p>
 
           <div class="hero-actions">
-            <a class="btn btn-primary btn-lg" href="https://github.com/softwarecrackonly-bot/mirrortv/releases/download/v3.0.0/MirrorTV-3.0.0-release.apk" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn-primary btn-lg" href="https://github.com/softwarecrackonly-bot/mirrortv/releases/download/v3.0.1/MirrorTV-3.0.1-release.apk" target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>
-              <span>Download MirrorTV 3.0.0 <span class="btn-sub">APK · 25 MB</span></span>
+              <span>Download MirrorTV 3.0.1 <span class="btn-sub">APK · 25 MB</span></span>
             </a>
             <a class="btn btn-ghost btn-lg" href="demo.html">
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/></svg>
@@ -165,31 +166,23 @@
       </div>
     </section>
 
-    <!-- Version 3.0.0 -->
+    <!-- Version 3.0.1 -->
     <section class="section section-tight" aria-labelledby="release-title">
       <div class="container">
         <div class="release-card reveal">
           <div class="release-intro">
-            <span class="chip">Version 3.0.0</span>
+            <span class="chip">Version 3.0.1</span>
             <h2 id="release-title">New in this release.</h2>
-            <p>The latest build adds new casting modes and more stable audio. Existing installs update in place.</p>
+            <p>The latest build fixes the remaining audio glitches and delay during screen mirroring. Existing installs update in place.</p>
           </div>
           <ul class="release-list">
             <li>
-              <strong>Photo casting and Speaker mode</strong>
-              <span>Two new ways to use your TV as an AirPlay target.</span>
+              <strong>Cleaner mirroring audio</strong>
+              <span>Silent RTP frames now stay on the audio timeline. Sound no longer builds a multi-second delay, bursts after a pause, or clicks when it starts again.</span>
             </li>
             <li>
-              <strong>Ports that recover</strong>
-              <span>Fixed AirPlay ports with automatic fallback. If another receiver holds port 7000, MirrorTV moves to the next free port and advertises it.</span>
-            </li>
-            <li>
-              <strong>More stable audio</strong>
-              <span>A larger adaptive jitter cushion, a 99th-percentile target, slower jitter decay, a wider trim ceiling, and a larger low-latency output buffer. These changes are intended to reduce cuts and underruns during mirroring.</span>
-            </li>
-            <li>
-              <strong>The MirrorTV name</strong>
-              <span>New app name and label. The package ID stays <code>dev.airplaytv.receiver</code>, so existing installs update in place.</span>
+              <strong>Everything from 3.0.0</strong>
+              <span>Photo casting, Speaker mode, fixed AirPlay ports with automatic fallback, and the larger adaptive audio cushion.</span>
             </li>
           </ul>
         </div>
@@ -233,12 +226,12 @@
           <h2 id="install-title">From download to mirroring in four steps.</h2>
           <p class="section-lead">MirrorTV is a signed APK. You can sideload it on any compatible Android TV or Google TV device. No store account is required.</p>
 
-          <a class="dl-card" href="https://github.com/softwarecrackonly-bot/mirrortv/releases/download/v3.0.0/MirrorTV-3.0.0-release.apk" target="_blank" rel="noopener noreferrer">
+          <a class="dl-card" href="https://github.com/softwarecrackonly-bot/mirrortv/releases/download/v3.0.1/MirrorTV-3.0.1-release.apk" target="_blank" rel="noopener noreferrer">
             <span class="dl-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>
             </span>
             <span class="dl-text">
-              <strong>MirrorTV 3.0.0</strong>
+              <strong>MirrorTV 3.0.1</strong>
               <small>Signed release APK · about 25 MB · GPLv3</small>
             </span>
             <span class="dl-arrow" aria-hidden="true">↓</span>
@@ -251,7 +244,7 @@
             <span class="step-num" aria-hidden="true">1</span>
             <div>
               <h3>Download the APK</h3>
-              <p>Get <code>MirrorTV-3.0.0-release.apk</code> using the button on this page.</p>
+              <p>Get <code>MirrorTV-3.0.1-release.apk</code> using the button on this page.</p>
             </div>
           </li>
           <li class="reveal" style="--i:1">
@@ -260,8 +253,8 @@
               <h3>Install it on your TV</h3>
               <p>Open the file on the TV, or use ADB from a computer on the same network.</p>
               <div class="code-block">
-                <code>adb install -r MirrorTV-3.0.0-release.apk</code>
-                <button class="copy-btn" type="button" data-copy="adb install -r MirrorTV-3.0.0-release.apk">Copy</button>
+                <code>adb install -r MirrorTV-3.0.1-release.apk</code>
+                <button class="copy-btn" type="button" data-copy="adb install -r MirrorTV-3.0.1-release.apk">Copy</button>
               </div>
             </div>
           </li>
@@ -405,11 +398,11 @@
         <div class="cta-inner reveal">
           <p class="eyebrow">Get MirrorTV</p>
           <h2 id="cta-title">Ready when you are.</h2>
-          <p>Download MirrorTV 3.0.0 and send your first AirPlay session to the big screen.</p>
+          <p>Download MirrorTV 3.0.1 and send your first AirPlay session to the big screen.</p>
           <div class="cta-actions">
-            <a class="btn btn-primary btn-lg" href="https://github.com/softwarecrackonly-bot/mirrortv/releases/download/v3.0.0/MirrorTV-3.0.0-release.apk" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn-primary btn-lg" href="https://github.com/softwarecrackonly-bot/mirrortv/releases/download/v3.0.1/MirrorTV-3.0.1-release.apk" target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>
-              <span>Download MirrorTV 3.0.0 <span class="btn-sub">APK · 25 MB</span></span>
+              <span>Download MirrorTV 3.0.1 <span class="btn-sub">APK · 25 MB</span></span>
             </a>
             <a class="btn btn-ghost btn-lg" href="demo.html">Try the demo first</a>
           </div>

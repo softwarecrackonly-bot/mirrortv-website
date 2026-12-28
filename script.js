@@ -71,11 +71,22 @@
   var lightboxCaption = document.getElementById('lightbox-caption');
   var closeBtn = lightbox ? lightbox.querySelector('.lightbox-close') : null;
   var lastFocus = null;
+  var pageRegions = ['.skip-link', '.site-header', 'main', '.site-footer'].map(function (selector) {
+    return document.querySelector(selector);
+  }).filter(Boolean);
+
+  function setPageInert(inert) {
+    pageRegions.forEach(function (region) {
+      if (inert) region.setAttribute('inert', '');
+      else region.removeAttribute('inert');
+    });
+  }
 
   function closeLightbox() {
     if (!lightbox || lightbox.hidden) return;
     lightbox.hidden = true;
     document.body.classList.remove('no-scroll');
+    setPageInert(false);
     lightboxImg.src = '';
     lightboxImg.alt = '';
     if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
@@ -91,6 +102,7 @@
         lastFocus = trigger;
         lightbox.hidden = false;
         document.body.classList.add('no-scroll');
+        setPageInert(true);
         closeBtn.focus();
       });
     });
@@ -102,7 +114,15 @@
     });
 
     document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && !lightbox.hidden) closeLightbox();
+      if (lightbox.hidden) return;
+      if (event.key === 'Escape') {
+        closeLightbox();
+        return;
+      }
+      if (event.key === 'Tab') {
+        event.preventDefault();
+        closeBtn.focus();
+      }
     });
   }
 

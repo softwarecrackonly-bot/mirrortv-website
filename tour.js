@@ -10,6 +10,7 @@
   var stepLabel = document.getElementById('tour-step');
   var titleEl = document.getElementById('tour-title');
   var textEl = document.getElementById('tour-text');
+  var liveEl = document.getElementById('tour-live');
   var dotsEl = document.getElementById('tour-dots');
   var backBtn = document.getElementById('tour-back');
   var nextBtn = document.getElementById('tour-next');
@@ -30,17 +31,20 @@
     },
     {
       target: '.demo-view[data-view="settings"] .settings-scroll',
+      targetMobile: '.demo-view[data-view="settings"] .display-banner',
       tab: 'settings',
       title: 'Change any setting',
       text: 'Settings holds Display, Playback, Decode, Server, and Connection options. Every control works. Change the theme, resolution, or sharpness and watch the Overview and Logs update. Developer options at the bottom show advanced audio and debug controls.'
     },
     {
       target: '.demo-view[data-view="logs"]',
+      targetMobile: '.demo-view[data-view="logs"] .view-head',
       tab: 'logs',
       title: 'See what happened',
       text: 'Logs records each setting change and simulated connection. Use Export to save a text copy, or Clear to empty the list.'
     },
     {
+      id: 'connections',
       target: '#try-card',
       tab: 'overview',
       title: 'Try a simulated connection',
@@ -55,6 +59,33 @@
     if (!tab) return;
     var btn = document.querySelector('.demo-tab[data-tab="' + tab + '"]');
     if (btn && !btn.classList.contains('is-active')) btn.click();
+  }
+
+  function getTarget(step) {
+    if (!step) return null;
+    var mobile = window.matchMedia && window.matchMedia('(max-width: 700px)').matches;
+    var selector = mobile && step.targetMobile ? step.targetMobile : step.target;
+    return selector ? document.querySelector(selector) : null;
+  }
+
+  function getStepText(step) {
+    if (step.id === 'connections') {
+      var serverLabel = document.getElementById('btn-server-label');
+      if (serverLabel && serverLabel.textContent.trim() === 'Start') {
+        return 'The server is stopped, so the connection buttons are off. Close the tour and press Start in Overview first. Then pick Mirroring, Music, or Photo to fake an AirPlay sender.';
+      }
+      var mirrorBtn = document.querySelector('#try-card .try-btn[data-connection="mirror"]');
+      if (mirrorBtn && mirrorBtn.disabled) {
+        var reason = mirrorBtn.getAttribute('title') || '';
+        if (reason === 'Speaker mode is audio-only') {
+          return 'Speaker mode accepts Music only. Pick Music to fake an AirPlay sender. Change Receiver mode in Settings to allow Mirroring and Photo.';
+        }
+        if (reason === 'Allow new connections is off') {
+          return 'A sender is already connected and Allow new connections is off. Choose Idle to disconnect first. Then pick Mirroring, Music, or Photo to fake a new sender.';
+        }
+      }
+    }
+    return step.text;
   }
 
   function clamp(value, min, max) {
@@ -72,7 +103,7 @@
 
   function positionTour() {
     var step = STEPS[index];
-    var target = step ? document.querySelector(step.target) : null;
+    var target = getTarget(step);
     var vw = window.innerWidth;
     var vh = window.innerHeight;
     var margin = 12;
@@ -130,11 +161,13 @@
   function showStep(nextIndex) {
     index = Math.max(0, Math.min(STEPS.length - 1, nextIndex));
     var step = STEPS[index];
+    var stepText = getStepText(step);
 
     ensureTab(step.tab);
     stepLabel.textContent = 'Step ' + (index + 1) + ' of ' + STEPS.length;
     titleEl.textContent = step.title;
-    textEl.textContent = step.text;
+    textEl.textContent = stepText;
+    if (liveEl) liveEl.textContent = 'Step ' + (index + 1) + ' of ' + STEPS.length + ': ' + step.title + '. ' + stepText;
     renderDots();
     backBtn.disabled = index === 0;
     nextBtn.textContent = index === STEPS.length - 1 ? 'Finish' : 'Next';
@@ -143,7 +176,7 @@
     tour.hidden = false;
     tour.setAttribute('aria-hidden', 'false');
 
-    var target = document.querySelector(step.target);
+    var target = getTarget(step);
     if (target) {
       var root = document.documentElement;
       var previousBehavior = root.style.scrollBehavior;
@@ -180,6 +213,7 @@
     var focusTarget = null;
     if (finished) {
       focusTarget = document.querySelector('#try-card .try-btn:not(:disabled):not(.is-active)') || document.querySelector('#try-card .try-btn:not(:disabled)');
+      if (!focusTarget) focusTarget = document.getElementById('btn-server') || document.getElementById('btn-start-tour') || startBtn;
     } else if (lastFocus && lastFocus !== document.body && document.contains(lastFocus)) {
       focusTarget = lastFocus;
     } else {
@@ -203,9 +237,13 @@
 
   if (startBtn) startBtn.addEventListener('click', startTour);
 
-  window.addEventListener('resize', function () {
+  function repositionIfOpen() {
     if (!tour.hidden) positionTour();
-  });
+  }
+
+  window.addEventListener('resize', repositionIfOpen);
+  window.addEventListener('scroll', repositionIfOpen, { passive: true });
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', repositionIfOpen);
 
   document.addEventListener('keydown', function (event) {
     if (tour.hidden) return;
